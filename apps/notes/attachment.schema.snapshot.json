@@ -1,0 +1,56 @@
+{
+	"version": 1,
+	"tables": [
+		{
+			"name": "db3_go_note_attachments",
+			"columns": [
+				{
+					"name": "file_id",
+					"type": "char(26)",
+					"nullable": false,
+					"charset": "ascii",
+					"collation": "ascii_bin"
+				},
+				{
+					"name": "note_id",
+					"type": "char(26)",
+					"nullable": false,
+					"charset": "ascii",
+					"collation": "ascii_bin"
+				}
+			],
+			"primaryKey": [
+				"file_id"
+			],
+			"indexes": [
+				{
+					"name": "note_id",
+					"columns": [
+						"note_id",
+						"file_id"
+					]
+				}
+			],
+			"foreignKeys": [
+				{
+					"name": "db3_fk_92554c1033cbaefc2605d38a",
+					"column": "note_id",
+					"targetTable": "db3_go_notes",
+					"targetColumn": "id",
+					"onDelete": "RESTRICT",
+					"onUpdate": "RESTRICT",
+					"legacyUnnamed": true
+				},
+				{
+					"name": "db3_fk_ec72fe2d795c9ec831b2499d",
+					"column": "file_id",
+					"targetTable": "db3_go_media_files",
+					"targetColumn": "id",
+					"onDelete": "CASCADE",
+					"onUpdate": "RESTRICT",
+					"legacyUnnamed": true
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,70 @@
+{
+	"version": 1,
+	"tables": [
+		{
+			"name": "db3_go_notes",
+			"columns": [
+				{
+					"name": "body",
+					"type": "text",
+					"nullable": false,
+					"charset": "utf8mb4"
+				},
+				{
+					"name": "created_at",
+					"type": "datetime(3)",
+					"nullable": false
+				},
+				{
+					"name": "id",
+					"type": "char(26)",
+					"nullable": false,
+					"charset": "ascii",
+					"collation": "ascii_bin"
+				},
+				{
+					"name": "owner_id",
+					"type": "char(26)",
+					"nullable": false,
+					"charset": "ascii",
+					"collation": "ascii_bin"
+				},
+				{
+					"name": "title",
+					"type": "varchar(120)",
+					"nullable": false,
+					"charset": "utf8mb4"
+				},
+				{
+					"name": "updated_at",
+					"type": "datetime(3)",
+					"nullable": false
+				}
+			],
+			"primaryKey": [
+				"id"
+			],
+			"indexes": [
+				{
+					"name": "owner_id",
+					"columns": [
+						"owner_id",
+						"created_at",
+						"id"
+					]
+				}
+			],
+			"foreignKeys": [
+				{
+					"name": "db3_fk_109b4271f81eacac28250d52",
+					"column": "owner_id",
+					"targetTable": "db3_go_users",
+					"targetColumn": "id",
+					"onDelete": "CASCADE",
+					"onUpdate": "RESTRICT",
+					"legacyUnnamed": true
+				}
+			]
+		}
+	]
+}

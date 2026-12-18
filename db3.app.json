@@ -1,0 +1,25 @@
+{
+	"version": 1,
+	"name": "db3-notes-go",
+	"build": { "dockerfile": "Dockerfile" },
+	"processes": [
+		{ "name": "web", "kind": "web", "command": ["/app/db3-notes"], "port": 3000, "health": "/health" }
+	],
+	"database": { "engine": "mariadb", "migrate": ["/app/db3-notes", "-migrate"] },
+	"agents": ["/app/db3-notes", "-agents-list"],
+	"local": {
+		"runtime": "go",
+		"build": ["go", "build", "-p=2", "-o", "./bin/db3-notes", "./cmd/db3-notes"],
+		"migrate": ["./bin/db3-notes", "-migrate"],
+		"test": ["go", "test", "-p=2", "./..."],
+		"ready": "db3 Go Notes ready",
+		"processes": { "web": ["./bin/db3-notes"] },
+		"agents": {
+			"list": ["./bin/db3-notes", "-agents-list"],
+			"run": ["./bin/db3-notes", "agents:run"],
+			"history": ["./bin/db3-notes", "agents:history"]
+		}
+	},
+	"storage": { "disks": [{ "name": "local", "mountPath": "/storage/local", "sizeGiB": 1 }] },
+	"env": { "required": ["APP_ORIGIN"] }
+}

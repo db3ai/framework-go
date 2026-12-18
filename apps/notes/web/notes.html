@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+	<title>db3 Notes</title>
+	<link rel="stylesheet" href="/auth/recovery.css">
+	<script type="module" src="/assets/notes.mjs"></script>
+</head>
+<body>
+	<main class="card">
+		<a class="brand" href="/">db3 Notes</a>
+		<p><a href="/notes/rooms.html">Collaboration</a></p>
+		<p id="error" role="alert"></p>
+		<section id="auth" hidden>
+			<h1 id="account-heading" tabindex="-1">Sign in</h1>
+			<form id="account" method="post" aria-labelledby="account-heading">
+				<fieldset>
+					<div id="name-field" hidden>
+						<label for="name">Name</label>
+						<input id="name" name="name" autocomplete="name" maxlength="120">
+					</div>
+					<div id="credentials">
+						<label for="email">Email</label>
+						<input id="email" name="email" autocomplete="username" type="email" required maxlength="255">
+						<label for="password">Password</label>
+						<input id="password" name="password" autocomplete="current-password" type="password" required minlength="12" maxlength="128">
+					</div>
+					<div id="factor-field" hidden>
+						<label for="code">Authenticator or recovery code</label>
+						<input id="code" name="code" autocomplete="one-time-code" minlength="6" maxlength="20">
+					</div>
+					<button type="submit" id="account-submit">Sign in</button>
+					<button type="button" id="passkey-login" hidden>Sign in with a passkey</button>
+				</fieldset>
+			</form>
+			<p><a id="account-mode" href="#register">Create an account</a></p>
+			<a id="recover" href="/auth/recovery.html" hidden>Forgot password?</a>
+		</section>
+		<section id="notebook" hidden>
+			<h1>Notebook</h1>
+			<p id="identity"></p>
+			<button id="logout" type="button">Sign out</button>
+			<a href="/auth/sessions.html">Signed-in devices</a>
+			<a id="passkey-settings" href="/auth/passkeys.html" hidden>Passkeys</a>
+			<a href="/notes/features.html">Installed apps</a>
+			<a id="merge-accounts" href="/auth/merge.html" hidden>Merge accounts</a>
+			<a id="device-notifications" href="/notes/push.html" hidden>Device notifications</a>
+			<form id="new-note" method="post">
+				<h2>Create a note</h2>
+				<label for="title">Title</label>
+				<input id="title" name="title" required maxlength="120">
+				<label for="body">Note</label>
+				<textarea id="body" name="body" rows="4" required maxlength="20000"></textarea>
+				<button type="submit">Save note</button>
+			</form>
+			<div id="notes"></div>
+		</section>
+	</main>
+</body>
+</html>

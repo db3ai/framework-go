@@ -1,0 +1,8 @@
+.git
+.db3
+**/.db3
+.env
+.env.*
+bin
+var
+**/node_modules

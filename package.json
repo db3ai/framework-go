@@ -1,0 +1,8 @@
+{
+	"private": true,
+	"name": "db3-notes-go-development",
+	"type": "module",
+	"engines": { "node": ">=24" },
+	"scripts": { "dev": "node --env-file-if-exists=.env db3/dev/notes.mjs" },
+	"dependencies": { "vite": "8.3.5" }
+}

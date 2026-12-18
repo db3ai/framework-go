@@ -1,0 +1,26 @@
+{
+	"version": 1,
+	"tables": [
+		{
+			"name": "review_labels_labels",
+			"columns": [
+				{
+					"name": "id",
+					"type": "char(26)",
+					"nullable": false,
+					"charset": "ascii",
+					"collation": "ascii_bin"
+				},
+				{
+					"name": "label",
+					"type": "varchar(120)",
+					"nullable": false,
+					"charset": "utf8mb4"
+				}
+			],
+			"primaryKey": [
+				"id"
+			]
+		}
+	]
+}

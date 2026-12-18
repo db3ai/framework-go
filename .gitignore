@@ -1,0 +1,8 @@
+/.env
+/.env.*
+!/.env.example
+.db3/
+/bin/
+/coverage.out
+/var/notes-files/
+/node_modules/
