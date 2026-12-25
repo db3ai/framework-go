@@ -6,7 +6,7 @@ require (
 	github.com/aws/aws-sdk-go-v2 v1.49.1
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.118.1
 	github.com/aws/smithy-go v1.29.0
-	github.com/db3ai/framework-go v0.1.0
+	github.com/db3ai/framework-go v0.2.0
 )
 
 require (
