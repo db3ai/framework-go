@@ -8,11 +8,11 @@ github.com/clipperhouse/uax29/v2 v2.7.0 h1:+gs4oBZ2gPfVrKPthwbMzWZDaAFPGYK72F0NJ
 github.com/clipperhouse/uax29/v2 v2.7.0/go.mod h1:EFJ2TJMRUaplDxHKj1qAEhCtQPW2tJSwu5BF98AuoVM=
 github.com/coder/websocket v1.8.16 h1:3u7G2/C4IF5ncN2CgWFzJDxi6r2YcAkrH4iuhW9Ufwo=
 github.com/coder/websocket v1.8.16/go.mod h1:slZlZ2RCpBuY7SoXP2ua+STdhFHqyi8S9HbNrP06H18=
-github.com/db3ai/framework-go v0.2.0 h1:kokXlC3o9fzKRd5EaWI78Rea3+/vuXn+hh7V2XNyxfc=
+github.com/db3ai/framework-go v0.2.0 h1:AReRixM61mryi0IiMR8k1WWCeku8RmLfbznAHrSSfwM=
 github.com/db3ai/framework-go v0.2.0/go.mod h1:+FxwS2pK/6APOpGEaAhVdurqkqh4qW1vi+TcgVyNLCw=
-github.com/db3ai/framework-go/cache/redis v0.2.0 h1:asgho7SSw/hyUIQ437MPwd/KaYiR1SGzZ4j7g6ryi9k=
+github.com/db3ai/framework-go/cache/redis v0.2.0 h1:nefxcwhd17wsisHVvkHwNCyOBvhi3lzV5NVIDaBfcTU=
 github.com/db3ai/framework-go/cache/redis v0.2.0/go.mod h1:wIYs1GOD/vQ9NOwelQfWNrEwYPln4x/5fwvNGNUUL9E=
-github.com/db3ai/framework-go/queue/redis v0.2.0 h1:hUWj3W21Hhh/WcTmHs9z3S5ibudLDefM+0NpPc8u4fA=
+github.com/db3ai/framework-go/queue/redis v0.2.0 h1:I8xTtLWa0vzEbmbuOuBhyd85JSm8Ng5DzXk5czeg0mQ=
 github.com/db3ai/framework-go/queue/redis v0.2.0/go.mod h1:kNlhdFgb6WhExPP2jenlbZZ+XZ+NiI9J5MIkHndh6Fk=
 github.com/fxamacker/cbor/v2 v2.9.4 h1:xwjVlxEMR3S605oUlgBjKLTTeGFciYPGYCtF/35LKGo=
 github.com/fxamacker/cbor/v2 v2.9.4/go.mod h1:vM4b+DJCtHn+zz7h3FFp/hDAI9WNWCsZj23V5ytsSxQ=
