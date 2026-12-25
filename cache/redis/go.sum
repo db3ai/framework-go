@@ -1,6 +1,6 @@
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/db3ai/framework-go v0.2.0 h1:kokXlC3o9fzKRd5EaWI78Rea3+/vuXn+hh7V2XNyxfc=
+github.com/db3ai/framework-go v0.2.0 h1:AReRixM61mryi0IiMR8k1WWCeku8RmLfbznAHrSSfwM=
 github.com/db3ai/framework-go v0.2.0/go.mod h1:+FxwS2pK/6APOpGEaAhVdurqkqh4qW1vi+TcgVyNLCw=
 github.com/gomodule/redigo v1.9.3 h1:dNPSXeXv6HCq2jdyWfjgmhBdqnR6PRO3m/G05nvpPC8=
 github.com/gomodule/redigo v1.9.3/go.mod h1:KsU3hiK/Ay8U42qpaJk+kuNa3C+spxapWpM+ywhcgtw=
