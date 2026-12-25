@@ -3,9 +3,9 @@ module github.com/db3ai/framework-go/examples/notes-redis
 go 1.26.0
 
 require (
-	github.com/db3ai/framework-go v0.1.0
-	github.com/db3ai/framework-go/cache/redis v0.1.0
-	github.com/db3ai/framework-go/queue/redis v0.1.0
+	github.com/db3ai/framework-go v0.2.0
+	github.com/db3ai/framework-go/cache/redis v0.2.0
+	github.com/db3ai/framework-go/queue/redis v0.2.0
 )
 
 require (

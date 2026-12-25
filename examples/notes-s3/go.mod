@@ -3,8 +3,8 @@ module github.com/db3ai/framework-go/examples/notes-s3
 go 1.26.0
 
 require (
-	github.com/db3ai/framework-go v0.1.0
-	github.com/db3ai/framework-go/storage/s3 v0.1.0
+	github.com/db3ai/framework-go v0.2.0
+	github.com/db3ai/framework-go/storage/s3 v0.2.0
 )
 
 require (
