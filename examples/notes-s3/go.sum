@@ -30,9 +30,9 @@ github.com/clipperhouse/uax29/v2 v2.7.0 h1:+gs4oBZ2gPfVrKPthwbMzWZDaAFPGYK72F0NJ
 github.com/clipperhouse/uax29/v2 v2.7.0/go.mod h1:EFJ2TJMRUaplDxHKj1qAEhCtQPW2tJSwu5BF98AuoVM=
 github.com/coder/websocket v1.8.16 h1:3u7G2/C4IF5ncN2CgWFzJDxi6r2YcAkrH4iuhW9Ufwo=
 github.com/coder/websocket v1.8.16/go.mod h1:slZlZ2RCpBuY7SoXP2ua+STdhFHqyi8S9HbNrP06H18=
-github.com/db3ai/framework-go v0.2.0 h1:e695mJK4dCukW4ucli6BqNN9b9qvyQQurpZzdBVzSLM=
+github.com/db3ai/framework-go v0.2.0 h1:x2DBO1dH+ndmcXte0QqcGZ984FeenQcWqeTjuiuCxl8=
 github.com/db3ai/framework-go v0.2.0/go.mod h1:+FxwS2pK/6APOpGEaAhVdurqkqh4qW1vi+TcgVyNLCw=
-github.com/db3ai/framework-go/storage/s3 v0.2.0 h1:8BD8NhwkTPfxIio3hSp2QI0HPEev44eYCs/QU26IRJE=
+github.com/db3ai/framework-go/storage/s3 v0.2.0 h1:Q8xLZ2b159WqzNtsgLKBY9Tb5xyY405q7f3ADu/CVHI=
 github.com/db3ai/framework-go/storage/s3 v0.2.0/go.mod h1:GBGQRl+guWwdlmRo4NdMCzWHMScff6oqtSAK7qD4GlM=
 github.com/fxamacker/cbor/v2 v2.9.4 h1:xwjVlxEMR3S605oUlgBjKLTTeGFciYPGYCtF/35LKGo=
 github.com/fxamacker/cbor/v2 v2.9.4/go.mod h1:vM4b+DJCtHn+zz7h3FFp/hDAI9WNWCsZj23V5ytsSxQ=
