@@ -241,6 +241,11 @@ func (manager *Manager) Delete(ctx context.Context, library Library, id string) 
 		WHERE id=? AND library_id=? AND status='ready'`, id, library.id); err != nil {
 		return err
 	}
+	if file.MIMEType == WordDocument {
+		if err := manager.retirePictures(ctx, library, id); err != nil {
+			return err
+		}
+	}
 	if cache != nil {
 		if err := cache.RemoveDirectory(ctx, manager.images.folder(id)); err != nil {
 			return err

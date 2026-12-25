@@ -55,15 +55,6 @@ func NewCodingShell(run CodingCommandRunner, options CodingShellOptions) (Tool, 
 	if run == nil || options.DefaultTimeout < 0 || options.MaxTimeout < 0 || options.MaxOutputLength < 0 {
 		return Tool{}, errors.New("native shell requires a workspace runner and valid command limits")
 	}
-	if options.DefaultTimeout == 0 {
-		options.DefaultTimeout = 2 * time.Minute
-	}
-	if options.MaxTimeout == 0 {
-		options.MaxTimeout = 10 * time.Minute
-	}
-	if options.MaxOutputLength == 0 {
-		options.MaxOutputLength = 20_000
-	}
 	return Tool{
 		Title: "Run command", MaxResultBytes: maxToolResultBudget, shell: true,
 		ToolDefinition: ToolDefinition{
@@ -86,16 +77,8 @@ func runShell(ctx context.Context, run CodingCommandRunner, options CodingShellO
 	if err := json.Unmarshal(arguments, &action); err != nil || !action.valid() {
 		return shellFailure("Invalid workspace command arguments."), nil
 	}
-	timeout := min(max(options.DefaultTimeout, time.Second), options.MaxTimeout)
-	if action.TimeoutMS != nil {
-		timeoutMS := min(max(*action.TimeoutMS, 1_000), options.MaxTimeout.Milliseconds())
-		timeout = time.Duration(timeoutMS) * time.Millisecond
-	}
-	limit := options.MaxOutputLength
-	if action.MaxOutputLength != nil {
-		limit = min(limit, *action.MaxOutputLength)
-	}
-	result := shellResult{Output: make([]shellOutput, 0, len(action.Commands)), MaxOutputLength: &limit}
+	timeout, limit := commandLimits(action, options)
+	result := shellResult{Output: make([]shellOutput, 0, len(action.Commands)), MaxOutputLength: action.MaxOutputLength}
 	for _, command := range action.Commands {
 		if err := ctx.Err(); err != nil {
 			return shellResult{}, err
@@ -200,4 +183,27 @@ func shellOutputWire(id, text string) any {
 		wire["max_output_length"] = *result.MaxOutputLength
 	}
 	return wire
+}
+
+// commandLimits bounds actual work independently from the echoed provider limit.
+func commandLimits(action shellAction, options CodingShellOptions) (time.Duration, int) {
+	if options.DefaultTimeout == 0 {
+		options.DefaultTimeout = 2 * time.Minute
+	}
+	if options.MaxTimeout == 0 {
+		options.MaxTimeout = 10 * time.Minute
+	}
+	if options.MaxOutputLength == 0 {
+		options.MaxOutputLength = 20_000
+	}
+	timeout := min(max(options.DefaultTimeout, time.Second), options.MaxTimeout)
+	if action.TimeoutMS != nil {
+		timeoutMS := min(max(*action.TimeoutMS, 1_000), options.MaxTimeout.Milliseconds())
+		timeout = time.Duration(timeoutMS) * time.Millisecond
+	}
+	limit := options.MaxOutputLength
+	if action.MaxOutputLength != nil {
+		limit = min(limit, *action.MaxOutputLength)
+	}
+	return timeout, limit
 }

@@ -119,12 +119,25 @@ var mediaMigrations = []migrations.Migration{
 			`ALTER TABLE db3_go_media_files ADD COLUMN IF NOT EXISTS visibility VARCHAR(7) NOT NULL DEFAULT 'private'`,
 		},
 	},
+	{
+		ID: "20261225000000_document_images", Phase: migrations.Expand, Up: []string{
+			`CREATE TABLE IF NOT EXISTS db3_go_document_images (
+				document_id CHAR(26) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+				ordinal_number SMALLINT UNSIGNED NOT NULL,
+				file_id CHAR(26) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+				PRIMARY KEY(document_id,ordinal_number),
+				FOREIGN KEY(document_id) REFERENCES db3_go_media_files(id),
+				FOREIGN KEY(file_id) REFERENCES db3_go_media_files(id) ON DELETE CASCADE
+			) ENGINE=InnoDB`,
+		},
+	},
 }
 
 // schema requires the tables needed by the current media service.
 var schema = migrations.MustDefine("framework/media", mediaMigrations,
 	migrations.RequireTable("db3_go_media_libraries", "id scope_type scope_id library_key"),
 	migrations.RequireTable("db3_go_media_files", "id library_id name mime_type size status disk_name visibility"),
+	migrations.RequireTable("db3_go_document_images", "document_id ordinal_number file_id"),
 	migrations.RequireTable("db3_go_media_provider_files", "file_id account provider_file_id"),
 	migrations.RequireTable("db3_go_media_versioned_items", "id library_id path head changed_at"),
 	migrations.RequireTable("db3_go_media_item_versions", "item_id file_id writer_conversation writer_run writer_call writer_created writer_path source_label meta_json"),

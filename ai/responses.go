@@ -80,6 +80,13 @@ func validateResponsesFiles(messages []Message) error {
 				return ErrUserFiles
 			}
 			documentBytes += document.Size
+			for _, pic := range document.pictures {
+				count++
+				imageBytes += len(pic.Image.Bytes)
+				if count > MaxUserFiles || !pic.Image.valid() || imageBytes > maxModelImageInputBytes {
+					return ErrUserFiles
+				}
+			}
 		}
 	}
 	return nil
@@ -405,6 +412,10 @@ func (provider *ChatProvider) responsesUserContent(ctx context.Context, message 
 			map[string]string{"type": "input_text", "text": label},
 			map[string]string{"type": "input_file", "file_id": providerID},
 		)
+		for _, picture := range document.pictures {
+			parts = append(parts, map[string]string{"type": "input_text", "text": "Document picture. Before: " + picture.Before + "\nAlt: " + picture.Alt + "\nAfter: " + picture.After})
+			appendImages([]ModelImage{picture.Image})
+		}
 	}
 	appendImages(message.Images[imageIndex:])
 	return parts, nil

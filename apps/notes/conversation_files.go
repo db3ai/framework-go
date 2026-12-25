@@ -64,6 +64,29 @@ func (app *HTTP) noteFileResolver(note Note) ai.ResolveUserFile {
 					return app.media.ProviderFile(ctx, current, id, account, upload)
 				},
 			}
+			if file.MIMEType == media.WordDocument {
+				// Recheck attachment ownership before reading any embedded media for this call.
+				document.Pictures = func(ctx context.Context, accept func(ai.DocumentPicture) bool) error {
+					current, err := app.ownedNoteFileLibrary(ctx, note, id)
+					if err != nil {
+						return err
+					}
+					pictures, err := app.media.DocumentImages(ctx, current, id)
+					if err != nil {
+						return err
+					}
+					for _, picture := range pictures.Images {
+						image, err := app.renderNoteImage(ctx, current, picture.File.ID)
+						if err != nil {
+							return err
+						}
+						if !accept(ai.DocumentPicture{Image: image, Alt: picture.Alt, Before: picture.Before, After: picture.After}) {
+							break
+						}
+					}
+					return nil
+				}
+			}
 			return ai.UserAttachment{Document: document}, nil
 		}
 		image, err := app.renderNoteImage(ctx, library, id)

@@ -11,7 +11,7 @@ For a first run, clone the tagged source. It includes the editable Notes app,
 its browser assets and the framework.
 
 ```sh
-git clone --depth 1 --branch v0.1.0 https://github.com/db3ai/framework-go.git
+git clone --depth 1 --branch v0.2.0 https://github.com/db3ai/framework-go.git
 cd framework-go
 go build -mod=readonly -o bin/db3-notes ./cmd/db3-notes
 ```
@@ -36,7 +36,7 @@ check the checkout. Some integration tests need separate disposable databases.
 directory. Import the packages you use, such as `github.com/db3ai/framework-go/config`.
 
 ```sh
-go get github.com/db3ai/framework-go@v0.1.0
+go get github.com/db3ai/framework-go@v0.2.0
 ```
 
 The optional modules `github.com/db3ai/framework-go/cache/redis`,
@@ -46,7 +46,7 @@ The optional modules `github.com/db3ai/framework-go/cache/redis`,
 ### Create a project from a local release
 
 To work on your own copy of Notes, unpack the
-[Go v0.1.0 source archive](https://github.com/db3ai/framework-go/archive/refs/tags/v0.1.0.tar.gz)
+[Go v0.2.0 source archive](https://github.com/db3ai/framework-go/archive/refs/tags/v0.2.0.tar.gz)
 and run the build and database steps above from the extracted directory.
 Keep the module path when working in this source tree. To run the web and
 worker roles separately, use `./bin/db3-notes -role=web` and
@@ -2337,6 +2337,17 @@ Set `DB3_NOTES_CODING_ROOT` and run
 Set `DB3_NOTES_SHELL_RUNNER` to an absolute executable path to enable commands.
 In an app, register `ai.NewCodingFileEditor` with the disk and
 `ai.NewCodingShell` with the workspace runner. Add `ai.NewCodingPlan()` for plans.
+For a long build, register both tools returned by
+`ai.NewCodingCommands(runner, ai.CodingShellOptions{}, 30*time.Second)`.
+The runner receives a context, command and incremental output callback.
+Restrict filesystem access and stop child processes when the context ends.
+Use `running_command` with the returned ID and action `wait` or `stop`
+within that agent run. A new run cannot control an earlier process.
+
+After checking library access, call `manager.DocumentImages(ctx, library, id)`
+to read private Word pictures in body order. Repeated references reuse the
+first placement. Check `Skipped` before sending the selected pictures to AI.
+
 [Shared coding tool contract](contracts/README.md#edit-workspace-files-with-an-agent)
 
 #### Inspect workspace images

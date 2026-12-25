@@ -19,7 +19,16 @@ type ModelDocument struct {
 	FileID, Name, MediaType string
 	Size                    int64
 	Resolve                 func(context.Context, string, func(io.Reader) (string, error)) (string, error)
-	precedingImages         *int
+	// Pictures can emit authorized rasters in body order. Stop decoding when the receiver returns false.
+	Pictures        func(context.Context, func(DocumentPicture) bool) error `json:"-"`
+	pictures        []DocumentPicture
+	precedingImages *int
+}
+
+// DocumentPicture is ephemeral input. Its surrounding text is untrusted user content.
+type DocumentPicture struct {
+	Image              ModelImage
+	Before, Alt, After string
 }
 
 // UserAttachment contains one transient model input from a managed file.

@@ -151,6 +151,36 @@ func (agent Agent) modelInput(ctx context.Context, history []Message) ([]Message
 	if input == nil {
 		return history, nil
 	}
+	// Spend the remaining image allowance after admitting the original user files.
+	for i := len(input) - 1; i >= 0 && count < MaxUserFiles && imageBytes < maxModelImageInputBytes; i-- {
+		if len(input[i].Files) == 0 {
+			continue
+		}
+		for j := range input[i].Documents {
+			doc := &input[i].Documents[j]
+			resolve := doc.Pictures
+			doc.Pictures = nil
+			if resolve == nil || count >= MaxUserFiles || imageBytes >= maxModelImageInputBytes {
+				continue
+			}
+			err := resolve(ctx, func(pic DocumentPicture) bool {
+				size := len(pic.Image.Bytes)
+				if count >= MaxUserFiles || size > maxModelImageInputBytes-imageBytes || !pic.Image.valid() || len(pic.Alt) > 2048 || len(pic.Before) > 1280 || len(pic.After) > 1280 {
+					return false
+				}
+				doc.pictures = append(doc.pictures, pic)
+				imageBytes += size
+				count++
+				return count < MaxUserFiles && imageBytes < maxModelImageInputBytes
+			})
+			if ctx.Err() != nil {
+				return nil, ctx.Err()
+			}
+			if err != nil {
+				return nil, ErrUserFiles
+			}
+		}
+	}
 	return input, nil
 }
 

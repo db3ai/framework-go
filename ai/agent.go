@@ -401,6 +401,8 @@ func (agent Agent) runWithCheckpoint(ctx context.Context, prompt Message, histor
 	}
 	result := Result{}
 	ctx = withAgentAllowance(ctx, agent.Usage, definitions, checkpoint != nil)
+	ctx, closeCommands := newCommandScope(ctx)
+	defer closeCommands()
 	seen := map[string]bool{}
 	if checkpoint != nil {
 		var err error
