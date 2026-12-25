@@ -42,11 +42,11 @@ func (app *HTTP) openNoteFileEditor() (ai.Agent, func() error, error) {
 		if err != nil {
 			return ai.Agent{}, nil, errors.Join(err, disk.Close())
 		}
-		shell, err := ai.NewCodingShell(run, ai.CodingShellOptions{})
+		commands, err := ai.NewCodingCommands(run, ai.CodingShellOptions{}, 0)
 		if err != nil {
 			return ai.Agent{}, nil, errors.Join(err, disk.Close())
 		}
-		tools = append(tools, shell)
+		tools = append(tools, commands...)
 	}
 	return ai.Agent{
 		Provider: app.agent.Provider, Model: app.agent.Model, MaxRequests: noteFileEditorTurns,
@@ -59,7 +59,7 @@ func noteFileEditorDescription() ai.AgentDescription {
 	description := ai.DescribeCodeAgent(noteFileEditor, noteFileEditorTurns,
 		ai.ToolDefinition{Name: "apply_patch"}, ai.NewCodingPlan().ToolDefinition, ai.ToolDefinition{Name: "view_image"})
 	if codingRunner() != "" {
-		description.Tools = append(description.Tools, "shell")
+		description.Tools = append(description.Tools, "shell", "running_command")
 	}
 	instructions := noteFileEditorInstructions
 	description.Instructions = &instructions

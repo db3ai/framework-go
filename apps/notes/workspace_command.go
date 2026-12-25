@@ -21,16 +21,16 @@ func codingRunner() string {
 }
 
 // workspaceCommandRunner binds the Notes editor to its configured workspace gateway.
-func workspaceCommandRunner(workspace, executable string) (ai.CodingCommandRunner, error) {
+func workspaceCommandRunner(workspace, executable string) (ai.StreamingCommandRunner, error) {
 	if !filepath.IsAbs(executable) {
 		return nil, errors.New("DB3_NOTES_SHELL_RUNNER must name an absolute executable path")
 	}
-	return func(ctx context.Context, command string) (ai.CodingCommandResult, error) {
+	return func(ctx context.Context, command string, emit func(string)) (ai.CodingCommandResult, error) {
 		process := exec.CommandContext(ctx, executable, command)
 		process.Dir = workspace
 		process.Env = []string{"PATH=" + os.Getenv("PATH")}
 		process.WaitDelay = time.Second
-		var stdout, stderr commandStream
+		stdout, stderr := commandStream{emit: emit}, commandStream{emit: emit}
 		process.Stdout, process.Stderr = &stdout, &stderr
 		failure := process.Run()
 		result := ai.CodingCommandResult{
@@ -53,11 +53,16 @@ func workspaceCommandRunner(workspace, executable string) (ai.CodingCommandRunne
 
 type commandStream struct {
 	data bytes.Buffer
+	emit func(string)
 }
 
 // Write drains the subprocess even when the captured portion reaches its memory budget.
 func (stream *commandStream) Write(chunk []byte) (int, error) {
 	remaining := max(0, commandStreamBytes-stream.data.Len())
-	stream.data.Write(chunk[:min(len(chunk), remaining)])
+	part := chunk[:min(len(chunk), remaining)]
+	stream.data.Write(part)
+	if stream.emit != nil && len(part) != 0 {
+		stream.emit(string(part))
+	}
 	return len(chunk), nil
 }
